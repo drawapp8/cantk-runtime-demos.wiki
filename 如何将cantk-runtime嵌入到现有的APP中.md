@@ -40,6 +40,12 @@ startActivity(intent);
 ```
 (请把游戏放在SDCARD中，路径与上面指定的URL一致, EmbedDemo/examples/里有测试游戏)
 
+6,编译安装
+```
+ant debug
+adb install -r bin/MyApp-debug.apk
+```
+
 如果编译不过，请修改project.properties：
 ```
 target=android-21
