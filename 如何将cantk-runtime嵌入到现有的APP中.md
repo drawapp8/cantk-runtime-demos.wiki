@@ -10,4 +10,35 @@ git clone https://github.com/drawapp8/cantk-runtime-demos
 cd cantk-runtime-demos
 android create project -n MyApp -k com.demo -a MyAppActivity -p ./MyApp  -t 
 cd MyApp
+
 ```
+如果编译不过，请修改project.properties：
+```
+target=android-21
+```
+3,修改AndroidManifest.xml，增加activity
+```
+<activity android:name="com.tangide.GameRunnerActivity" android:label="@string/app_name">
+</activity>
+```
+
+4,修改AndroidManifest.xml，增加activity
+```
+<activity android:name="com.tangide.GameRunnerActivity" android:label="@string/app_name">
+</activity>
+```
+
+5,启动GameRunnerActivity
+```
+import com.tangide.GameRunnerActivity;
+...
+Intent intent = new Intent();
+Bundle bundle = new Bundle();  
+            
+intent.setClass(EmbedDemoActivity.this, GameRunnerActivity.class);
+bundle.putString("url", "file:///mnt/sdcard-ext/cantk-rt-root/game1/index.html");
+                  
+intent.putExtras(bundle);
+startActivity(intent);
+```
+(请把游戏放在SDCARD中，路径与上面指定的URL一致)
