@@ -50,3 +50,6 @@ adb install -r bin/MyApp-debug.apk
 ```
 target=android-21
 ```
+
+示例：https://github.com/drawapp8/cantk-runtime-demos/tree/master/EmbedDemo
+
