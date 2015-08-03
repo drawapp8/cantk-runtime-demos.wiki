@@ -13,10 +13,19 @@ cd MyApp
 
 ```
 
-3,修改AndroidManifest.xml，增加activity
+3,合并phonegap和cantk-runtime相关文件。
+
 ```
-<activity android:name="com.tangide.GameRunnerActivity" android:label="@string/app_name">
-</activity>
+GAMERUNNER=../GameRunner/platforms/android
+
+mkdir -p assets
+cp -rvf $GAMERUNNER/libs .
+cp -rvf $GAMERUNNER/src/* src/.
+cp -arvf $GAMERUNNER/res/xml res
+cp -arvf $GAMERUNNER/assets/www assets/
+cp -rfv $GAMERUNNER/CordovaLib/src/* src/.
+rm -rf assets/www/cordova-js-src/
+
 ```
 
 4,修改AndroidManifest.xml，增加activity
